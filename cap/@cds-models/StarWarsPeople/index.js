@@ -80,6 +80,8 @@ module.exports.Planet2People_ = createEntityProxy(['StarWarsPeople', 'Planet2Peo
 module.exports.ChangeView = createEntityProxy(['StarWarsPeople', 'ChangeView'], { target: { is_singular: true }, customProps: ["modification"] })
 module.exports.ChangeView_ = createEntityProxy(['StarWarsPeople', 'ChangeView'], { target: { is_singular: false }})
 // events
+module.exports.People.Changed ??= {}
+module.exports.People.Changed.v1 = 'People.Changed.v1'
 // actions
 module.exports.countByGender = 'countByGender'
 // enums
