@@ -6,7 +6,15 @@ module.exports.createEntityProxy = function (fqParts, opts = {}) {
     return new Proxy(target, {
         get: function (target, prop) {
             if (cds.entities) {
-                target.__proto__ = cds.entities(fqParts[0])[fqParts[1]]
+                const ns = cds.entities(fqParts[0])
+                const textsSuffix = '.texts'
+                let entity = ns[fqParts[1]]
+                if (!entity && fqParts[1]?.endsWith(textsSuffix)) {
+                    // compat_texts_entities=false (CAP v10 default): texts entities are not
+                    // registered as top-level entries, access them via the parent entity instead
+                    entity = ns[fqParts[1].slice(0, -textsSuffix.length)]?.texts
+                }
+                target.__proto__ = entity
                 // overwrite/simplify getter after cds.entities is accessible
                 this.get = (target, prop) => target[prop]
                 return target[prop]

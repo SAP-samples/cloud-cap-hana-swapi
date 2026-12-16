@@ -2,7 +2,7 @@ using { StarWarsShow } from './show-service';
 using { StarWarsFilm } from './film-service';
 
 // Expose read-friendly services to MCP-capable agents (e.g. Claude Code).
-// Auto-provides describe / query / call_action tools, integrated with CAP
+// Auto-provides describe / query / call tools, integrated with CAP
 // auth, constraints, and annotations.
 //
 // The @protocol annotation must include 'mcp' alongside the existing protocols

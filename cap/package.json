@@ -6,27 +6,27 @@
   "license": "Apache-2.0",
   "private": false,
   "dependencies": {
-    "@cap-js-community/odata-v2-adapter": "^1.16.0",
-    "@cap-js/ai": "1.0.1",
-    "@cap-js/change-tracking": "^2.0.2",
-    "@cap-js/data-inspector": "1.0.5",
+    "@cap-js-community/odata-v2-adapter": "^1.16.3",
+    "@cap-js/ai": "^1.3.0",
+    "@cap-js/change-tracking": "^2.2.3",
+    "@cap-js/data-inspector": "^2.1.0",
     "@cap-js/graphql": "^0.14.0",
-    "@cap-js/hana": "^3.0.1",
-    "@cap-js/mcp": "1.1.1",
-    "@cap-js/notifications": "^0.3.0",
-    "@cap-js/ord": "^1.9.1",
-    "@cap-js/postgres": "^3.0.1",
-    "@cap-js/sqlite": "^3.0.2",
-    "@cap-js/telemetry": "^2.0.1",
-    "@sap-cloud-sdk/resilience": "^4.7.0",
-    "@sap/cds": "^10.0.3",
+    "@cap-js/hana": "^3.2.0",
+    "@cap-js/mcp": "^1.5.0",
+    "@cap-js/notifications": "^1.1.1",
+    "@cap-js/ord": "^1.12.0",
+    "@cap-js/postgres": "^3.1.3",
+    "@cap-js/sqlite": "^3.1.3",
+    "@cap-js/telemetry": "^2.2.0",
+    "@sap-cloud-sdk/resilience": "^4.10.0",
+    "@sap/cds": "^10.2.2",
     "@sap/cds-common-content": "^3.2.0",
     "@sap/cds-fiori": "^2.3.0",
     "@sap/xb-msg-amqp-v100": "^0.9.58",
     "cds-swagger-ui-express": "^0.11.0",
     "cors": "^2.8.6",
-    "express": "^5.2.1",
-    "uuid": "^14.0.1"
+    "express": "^5.3.0",
+    "uuid": "^14.0.3"
   },
   "engines": {
     "node": ">=22"
@@ -51,6 +51,7 @@
     "test:handler": "node --env-file=test/test.env --test --test-timeout 60000 test/handler.test.js",
     "test:profile": "node --env-file=test/test.env --test --test-timeout 60000 --test-name-pattern \"Profile-specific model exposure\" test/model.test.js",
     "test:migration": "node --test test/convertData.test.js test/convertData.report.test.js",
+    "lint": "cds lint .",
     "start": "cds-serve",
     "prewatch": "cds build",
     "watch": "cds watch --profile hybrid --livereload false",
@@ -164,31 +165,24 @@
       }
     },
     "mcp": {
-      "prefix": true,
-      "toon_format": true
+      "prefix": true
     },
     "log": {
       "service": true
     }
   },
   "devDependencies": {
-    "@cap-js/cds-test": "^1.0.1",
-    "@cap-js/cds-typer": "^0.40.0",
-    "@sap/dev-cap-tools": "^1.53.4",
-    "@sap/eslint-plugin-cds": "^4.2.4",
+    "@cap-js/cds-test": "^1.0.2",
+    "@cap-js/cds-typer": "^0.41.1",
+    "@sap/cds-dk": "^10.2.1",
+    "@sap/dev-cap-tools": "^1.53.8",
+    "@sap/eslint-plugin-cds": "^4.2.5",
     "@sap/hdi-deploy": "^5.7.0",
-    "eslint": "^10.7.0",
+    "eslint": "^10.17.0",
     "stringify-changelog": "^0.2.1"
   },
   "overrides": {
-    "brace-expansion": "^5.0.6",
-    "@sap/cds-dk": {
-      "qs": "^6.15.3",
-      "ws": "^8.21.0",
-      "express": {
-        "qs": "^6.15.3"
-      }
-    }
+    "brace-expansion": "^5.0.6"
   },
   "imports": {
     "#cds-models/*": "./@cds-models/*/index.js"
