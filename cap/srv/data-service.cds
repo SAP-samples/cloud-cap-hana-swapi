@@ -1,7 +1,8 @@
 /**
- * Exposes data + entity metadata
+ * Exposes data + entity metadata. It reads every table past the authorization
+ * of the other services, so only an admin may use it.
  */
-//@requires:'admin'
+@requires:'admin'
 @protocol: ['odata-v4', 'graphql', 'rest']
 service DataService @( path:'-data' ) {
 
