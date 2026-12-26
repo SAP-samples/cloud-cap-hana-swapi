@@ -297,4 +297,85 @@ describe('People Service – Handler Behavior', () => {
             )
         })
     })
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // DataService: authorization (default @requires: 'admin')
+    // ─────────────────────────────────────────────────────────────────────────
+    describe('DataService authorization', () => {
+        it('rejects unauthenticated requests to Entities with 401', async () => {
+            const { status } = await GET('/odata/v4/-data/Entities', {
+                validateStatus: () => true
+            })
+            assert.equal(status, 401)
+        })
+
+        it('rejects unauthenticated requests to Data with 401', async () => {
+            const { status } = await GET('/odata/v4/-data/Data?entity=StarWarsFilm.Film', {
+                validateStatus: () => true
+            })
+            assert.equal(status, 401)
+        })
+
+        it('rejects authenticated non-admin users (bob) with 403', async () => {
+            const { status } = await GET('/odata/v4/-data/Entities', {
+                auth: { username: 'bob', password: '' },
+                validateStatus: () => true
+            })
+            assert.equal(status, 403)
+        })
+
+        it('allows admin users (alice) with 200', async () => {
+            const { status, data } = await GET('/odata/v4/-data/Entities', {
+                auth: { username: 'alice', password: '' },
+                validateStatus: () => true
+            })
+            assert.equal(status, 200)
+            assert.ok(Array.isArray(data.value) && data.value.length > 0)
+        })
+    })
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // DataService: the columns of an entity, by navigation
+    // Once ended the server: the check that the parent exists has no HTTP request.
+    // ─────────────────────────────────────────────────────────────────────────
+    describe('DataService Entities/columns', () => {
+        const read = path => GET(`/odata/v4/-data/${path}`, {
+            auth: { username: 'alice', password: '' },
+            validateStatus: () => true
+        })
+        const film = "Entities(name='StarWarsFilm.Film')"
+
+        it('gives the same columns as the entity itself', async () => {
+            const entity = await read(film)
+            const { status, data } = await read(`${film}/columns`)
+            assert.equal(status, 200)
+            assert.ok(data.value.length > 0)
+            assert.deepEqual(
+                data.value.map(({ name, type, isKey }) => ({ name, type, isKey })),
+                entity.data.columns.map(({ name, type, isKey }) => ({ name, type, isKey }))
+            )
+        })
+
+        it('honors $top, $skip and $count', async () => {
+            const all = (await read(`${film}/columns`)).data.value
+            const { data } = await read(`${film}/columns?$skip=1&$top=2&$count=true`)
+            assert.equal(data['@odata.count'], all.length)
+            assert.deepEqual(data.value, all.slice(1, 3))
+        })
+
+        it('reads one column by its key, and answers 404 where there is none', async () => {
+            const one = await read(`${film}/columns(name='title')`)
+            assert.equal(one.status, 200)
+            assert.equal(one.data.name, 'title')
+            assert.equal((await read(`${film}/columns(name='nope')`)).status, 404)
+            assert.equal((await read("Entities(name='nope')/columns")).status, 404)
+        })
+
+        it('honors dataSource, which the check of the parent needs too', async () => {
+            const table = "Entities(name='star.wars.Film')/columns"
+            assert.equal((await read(table)).status, 404)
+            assert.equal((await read(`${table}?dataSource=db`)).status, 200)
+            assert.equal((await read(`${table}?dataSource=db&$skip=1000`)).status, 200)
+        })
+    })
 })

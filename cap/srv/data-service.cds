@@ -1,7 +1,8 @@
 /**
- * Exposes data + entity metadata
+ * Exposes data + entity metadata. Can read every persisted table directly
+ * (bypassing service-layer authorization), so access is restricted to
+ * 'admin' in srv/services-auth.cds by default.
  */
-//@requires:'admin'
 @protocol: ['odata-v4', 'graphql', 'rest']
 service DataService @( path:'-data' ) {
 

@@ -53,7 +53,7 @@ npm run sqlite              # serves at http://localhost:4004
 | 5 | cds export output | `cap/apis/` (see [feature 5](#5-cds-export)) |
 | 6 | bypass-drafts + `.affected` | `node --env-file=test/test.env --test test/cap10-features.test.js` |
 
-Other Fiori apps: [Film](http://localhost:4004/film/webapp/index.html) · [People](http://localhost:4004/people/webapp/index.html) · [Show](http://localhost:4004/show/webapp/index.html) · [Viewer (custom app)](http://localhost:4004/viewer/index.html)
+Other Fiori apps: [Film](http://localhost:4004/film/webapp/index.html) · [People](http://localhost:4004/people/webapp/index.html) · [Show](http://localhost:4004/show/webapp/index.html) · [Viewer (custom app)](http://localhost:4004/viewer/index.html) (login `alice`, no password; or start with `npm run sqlite:open` for zero-login local demos)
 
 ### Suggested demo order
 
