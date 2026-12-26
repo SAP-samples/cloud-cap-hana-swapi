@@ -803,4 +803,47 @@ describe('Star Wars CDS Model Tests', () => {
       assert.equal(result.hasEntity, true, 'Expected peopleFirstNamePg in pg profile StarWarsPeople metadata')
     })
   })
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // Profile-specific authorization for DataService
+  // Defaults to @requires: 'admin'; opt-in 'open-viewer' profile sets 'any'.
+  // ─────────────────────────────────────────────────────────────────────────
+  describe('Profile-specific authorization (DataService)', () => {
+    it('default sqlite profile restricts DataService to admin', async () => {
+      const model = await cds.load('*')
+      assert.equal(
+        model.definitions['DataService']['@requires'],
+        'admin',
+        'DataService should require admin by default'
+      )
+    })
+
+    it('open-viewer profile overrides DataService to @requires: any', () => {
+      const script = `
+        process.env.CDS_ENV = 'sqlite,open-viewer'
+        const cds = require('@sap/cds')
+        cds.load('*').then((model) => {
+          console.log(JSON.stringify({ requires: model.definitions['DataService']['@requires'] }))
+        }).catch((err) => {
+          console.error(err)
+          process.exit(1)
+        })
+      `
+
+      const output = execFileSync(process.execPath, ['-e', script], {
+        cwd: __dirname + '/..',
+        encoding: 'utf8'
+      })
+
+      const jsonLine = output
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(Boolean)
+        .findLast(l => l.startsWith('{') && l.endsWith('}'))
+
+      assert.ok(jsonLine, 'Expected JSON result from open-viewer profile check')
+      const result = JSON.parse(jsonLine)
+      assert.equal(result.requires, 'any', 'open-viewer profile should set DataService @requires to any')
+    })
+  })
 })

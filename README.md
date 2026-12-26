@@ -129,6 +129,20 @@ From the Cloud Application Programming Model preview (which opens locally when u
 
 ![Fiori Preveiw Overview Edit](images/Fiori_Preview_Overview_Edit.png)
 
+## Security & Sample Scope
+
+This repository is a **learning and showcase sample**, not a production security baseline:
+
+* **Domain services are intentionally public:** The Star Wars OData/REST/GraphQL services (`StarWarsFilm`, `StarWarsPeople`, `StarWarsPlanet`, `StarWarsSpecies`, `StarWarsStarship`, `StarWarsVehicle`, `StarWarsShow`, `StarWarsEpisode`) use `@requires: 'any'` in [`cap/srv/services-auth.cds`](./cap/srv/services-auth.cds) so learners can explore every protocol and Fiori preview out of the box without configuring authentication. The `/model/` endpoint in [`cap/srv/server.js`](./cap/srv/server.js) is likewise exposed for inspecting the compiled CSN model. See [Lab 04 — Role-Based Authorization](./cap/labs/lab-04-auth/README.md) to lock down the domain services with roles (`Viewer`, `Editor`, `Admin`).
+* **`DataService` (`/-data`) requires `admin` by default:** Because `DataService` (which backs the custom [`/viewer`](./cap/app/viewer/) browser) can read every persisted database table directly—bypassing service-layer authorization, including internal tables such as the outbox and change log—it defaults to `@requires: 'admin'` in [`cap/srv/services-auth.cds`](./cap/srv/services-auth.cds). Locally, log in as CAP's mocked user `alice` with an empty password (matching `/data-inspector-ui/`). In a cloud deployment, assign the `admin` role.
+* **Opt-in open mode for local demos:** If you want zero-login access to `/viewer` during a local demo or workshop, activate the `open-viewer` profile:
+  ```bash
+  cd cap
+  npm run sqlite:open
+  # or: cds watch --profile sqlite,open-viewer --livereload false
+  ```
+  Do not enable `open-viewer` in production deployments.
+
 ## Upgrade Notes
 
 * **Breaking change**: legacy value-help helper endpoints were removed in favor of `*Values` entities.

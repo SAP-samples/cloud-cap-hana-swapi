@@ -299,6 +299,42 @@ describe('People Service – Handler Behavior', () => {
     })
 
     // ─────────────────────────────────────────────────────────────────────────
+    // DataService: authorization (default @requires: 'admin')
+    // ─────────────────────────────────────────────────────────────────────────
+    describe('DataService authorization', () => {
+        it('rejects unauthenticated requests to Entities with 401', async () => {
+            const { status } = await GET('/odata/v4/-data/Entities', {
+                validateStatus: () => true
+            })
+            assert.equal(status, 401)
+        })
+
+        it('rejects unauthenticated requests to Data with 401', async () => {
+            const { status } = await GET('/odata/v4/-data/Data?entity=StarWarsFilm.Film', {
+                validateStatus: () => true
+            })
+            assert.equal(status, 401)
+        })
+
+        it('rejects authenticated non-admin users (bob) with 403', async () => {
+            const { status } = await GET('/odata/v4/-data/Entities', {
+                auth: { username: 'bob', password: '' },
+                validateStatus: () => true
+            })
+            assert.equal(status, 403)
+        })
+
+        it('allows admin users (alice) with 200', async () => {
+            const { status, data } = await GET('/odata/v4/-data/Entities', {
+                auth: { username: 'alice', password: '' },
+                validateStatus: () => true
+            })
+            assert.equal(status, 200)
+            assert.ok(Array.isArray(data.value) && data.value.length > 0)
+        })
+    })
+
+    // ─────────────────────────────────────────────────────────────────────────
     // DataService: the columns of an entity, by navigation
     // Once ended the server: the check that the parent exists has no HTTP request.
     // ─────────────────────────────────────────────────────────────────────────

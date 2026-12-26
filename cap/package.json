@@ -56,6 +56,7 @@
     "prewatch": "cds build",
     "watch": "cds watch --profile hybrid --livereload false",
     "sqlite": "cds watch --profile sqlite --livereload false",
+    "sqlite:open": "cds watch --profile sqlite,open-viewer --livereload false",
     "pg": "cds watch --profile pg --livereload false",
     "build2": "cp ./gen/db/.env ./ && cds build && cp ./.env ./gen/db/",
     "openapi": "cds compile srv --service all -o docs --to openapi --openapi:diagram",
@@ -140,6 +141,11 @@
         },
         "db-ext": {
           "model": "db/hana"
+        }
+      },
+      "[open-viewer]": {
+        "viewer-auth-ext": {
+          "model": "srv/profiles/open-viewer"
         }
       },
       "messaging": {

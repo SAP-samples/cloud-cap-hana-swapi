@@ -17,7 +17,7 @@ CAP authorization is entirely annotation-driven — no imperative `if (user.role
 
 ### Step 1 — Understand the current state
 
-Open `srv/services-auth.cds`. Currently it grants `@requires: 'any'` to all services — effectively public.
+Open `srv/services-auth.cds`. Currently it grants `@requires: 'any'` to the Star Wars domain services — intentionally public for learning and demos — while restricting `DataService` (`/-data`, which reads raw database tables directly) to `@requires: 'admin'` by default.
 
 Find the `@restrict` block on `StarWarsPeople.People`. Read the comments explaining the three roles.
 

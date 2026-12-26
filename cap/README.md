@@ -131,11 +131,22 @@ Browse to <http://localhost:4004> to see the service index, Swagger UI, and Fior
 | Profile | Command | Database | Use when |
 | --- | --- | --- | --- |
 | `sqlite` | `npm run sqlite` | SQLite (file) | Local development, no external services |
+| `sqlite,open-viewer` | `npm run sqlite:open` | SQLite (file) | Zero-login local demos of `/viewer` (`DataService` open — dev only) |
 | `hybrid` | `npm run watch` | SAP HANA HDI | Integrated local dev with HANA |
 | `pg` | `npm run pg` | PostgreSQL | PostgreSQL-based environments |
 | `production` | `cds-serve` | SAP HANA HDI | BTP production deployment |
 
 See [docs/profile-comparison.md](docs/profile-comparison.md) for a full comparison of what changes between profiles.
+
+---
+
+## Security & Sample Scope
+
+This project is an educational CAP sample and **not** a production security template:
+
+* **Star Wars domain services (`@requires: 'any'`):** Intentionally public in [`srv/services-auth.cds`](srv/services-auth.cds) so all OData v4/v2, REST, GraphQL, MCP, and Fiori previews work out of the box. Use [Lab 04](labs/lab-04-auth/README.md) to enable role-based restrictions (`Viewer`, `Editor`, `Admin`).
+* **`DataService` (`/-data`, backing `/viewer`):** Defaults to `@requires: 'admin'` in [`srv/services-auth.cds`](srv/services-auth.cds) because `dataSource=db` reads every persisted table directly (including outbox and change-log tables). Locally, sign in as `alice` with an empty password (the same mocked user used by `/data-inspector-ui/`). For zero-login local demos only, run `npm run sqlite:open` (activates [`srv/profiles/open-viewer/index.cds`](srv/profiles/open-viewer/index.cds)).
+* **Inspection endpoint (`/model/`):** [`srv/server.js`](srv/server.js) exposes the compiled `db` CSN JSON for learning/debugging; remove or protect it before deploying as a real application.
 
 ---
 

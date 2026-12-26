@@ -88,14 +88,14 @@ Nine services total:
 - **Six core entity services**: `StarWarsFilm`, `StarWarsPeople`, `StarWarsPlanet`, `StarWarsSpecies`, `StarWarsStarship`, `StarWarsVehicle`
 - **`StarWarsShow`**: Full service exposing `Show`, `Episode`, `Media`, `MediaCharacters`, `Show2People`, `Show2Planets`, and related projections. Has handler logic in `show-service.js` (computes virtual `edit_url` on `Media` reads).
 - **`StarWarsEpisode`**: Read-only projections of `Episodes` and `Episode2*` junctions (no handler logic). Separate CDS file with its own Fiori annotations.
-- **`DataService`** (`/-data`): Entity metadata/introspection service exposing entity names, columns, and types. Handler in `data-service.js`.
+- **`DataService`** (`/-data`): Entity metadata/introspection service exposing entity names, columns, types, and raw table data (backs `/viewer`). Handler in `data-service.js`. Defaults to `@requires: 'admin'` in `services-auth.cds`; opt-in zero-login demo profile `open-viewer` (`srv/profiles/open-viewer/index.cds`).
 
 Protocols: OData v4 (primary), OData v2 (adapter), GraphQL (`/graphql`), REST.
 
 **Critical file separation rule:**
 - Service contracts → `*-service.cds`
 - Fiori/UI annotations → `*-fiori.cds` (never mix into service contracts)
-- Authorization → `services-auth.cds` (centralized; currently all services use `@requires: 'any'` — fully public. Roles `Viewer`, `Editor`, `Admin` exist as commented-out showcase examples)
+- Authorization → `services-auth.cds` (centralized; Star Wars domain services intentionally use `@requires: 'any'` for sample/demo ease, `DataService` defaults to `@requires: 'admin'` with opt-in `open-viewer` profile override; roles `Viewer`, `Editor`, `Admin` exist as commented-out showcase examples)
 - Runtime logic → `*.js` handlers (four files: `server.js`, `people-service.js`, `show-service.js`, `data-service.js`)
 
 ### Handler Patterns (`cap/srv/*.js`)
